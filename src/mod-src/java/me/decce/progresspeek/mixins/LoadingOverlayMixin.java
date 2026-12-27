@@ -15,12 +15,16 @@ public class LoadingOverlayMixin {
     @Shadow
     private float currentProgress;
 
-    //? <=1.21.11 {
-    @Inject(method = "render", at = @At("RETURN"))
-    //? } else {
+    //? if >=26.4 {
     /*@Inject(method = "extractRenderState", at = @At("RETURN"))
-    *///? }
+    private void progresspeek$updateProgress(GuiGraphics guiGraphics, CallbackInfo ci) {
+    *///? } elif >=26 {
+    /*@Inject(method = "extractRenderState", at = @At("RETURN"))
     private void progresspeek$updateProgress(GuiGraphics guiGraphics, int i, int j, float f, CallbackInfo ci) {
+    *///? } else {
+    @Inject(method = "render", at = @At("RETURN"))
+    private void progresspeek$updateProgress(GuiGraphics guiGraphics, int i, int j, float f, CallbackInfo ci) {
+    //? }
         //noinspection ConstantValue
         if (this == (Object) ProgressPeekMod.getOverlay()) {
             ProgressPeekMod.API.setStatus(ProgressPeekAPI.Status.NORMAL);
