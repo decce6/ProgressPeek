@@ -1,3 +1,8 @@
+## 1.3.0
+
+- Added 26.4 support
+- Made window flashing configurable
+
 ## 1.2.2
 
 - Fixed errors at startup on Windows
