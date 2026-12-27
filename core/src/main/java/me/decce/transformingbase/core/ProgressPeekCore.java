@@ -45,6 +45,8 @@ public class ProgressPeekCore {
     }
 
     public static void requestAttention() {
-        operator.requestAttention();
+        if (config.allowWindowFlashing) {
+            operator.requestAttention();
+        }
     }
 }

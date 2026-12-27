@@ -9,6 +9,8 @@ import java.lang.annotation.Target;
 public class ProgressPeekConfig {
     @Comment("Specifies whether to enable the mod")
     public boolean enabled = true;
+    @Comment("Specifies whether to make the taskbar icon flash on load complete")
+    public boolean allowWindowFlashing = true;
     @Comment("Specifies whether to enable the mod on Windows")
     @Key("windows.enabled")
     public boolean windowsEnabled = true;
